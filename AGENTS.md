@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Calf and health data live in `src/lib/ternera-store.ts` (localStorage-backed external store) until the user's own Supabase project is connected; swap the store internals for DB queries then, keeping the same hook/actions API so pages don't change.
