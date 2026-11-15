@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SanidadRouteImport } from './routes/sanidad'
+import { Route as TernerosRouteImport } from './routes/terneros'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SanidadRoute = SanidadRouteImport.update({
+  id: '/sanidad',
+  path: '/sanidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TernerosRoute = TernerosRouteImport.update({
+  id: '/terneros',
+  path: '/terneros',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/sanidad': typeof SanidadRoute
+  '/terneros': typeof TernerosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/sanidad': typeof SanidadRoute
+  '/terneros': typeof TernerosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/sanidad': typeof SanidadRoute
+  '/terneros': typeof TernerosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/sanidad' | '/terneros'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/sanidad' | '/terneros'
+  id: '__root__' | '/' | '/sanidad' | '/terneros'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SanidadRoute: typeof SanidadRoute
+  TernerosRoute: typeof TernerosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sanidad': {
+      id: '/sanidad'
+      path: '/sanidad'
+      fullPath: '/sanidad'
+      preLoaderRoute: typeof SanidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terneros': {
+      id: '/terneros'
+      path: '/terneros'
+      fullPath: '/terneros'
+      preLoaderRoute: typeof TernerosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SanidadRoute: SanidadRoute,
+  TernerosRoute: TernerosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
