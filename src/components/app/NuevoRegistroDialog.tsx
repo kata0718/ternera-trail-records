@@ -37,7 +37,7 @@ export function NuevoRegistroDialog() {
       tipo,
       fecha: String(f.get("fecha")),
       descripcion: String(f.get("descripcion")).trim(),
-      proximaFecha: proxima || undefined,
+      ...(proxima ? { proximaFecha: proxima } : {}),
     });
     toast.success("Registro sanitario guardado");
     setAbierto(false);
