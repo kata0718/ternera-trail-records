@@ -30,4 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Calf and health data live in `src/lib/ternera-store.ts` (localStorage-backed external store) until the user's own Supabase project is connected; swap the store internals for DB queries then, keeping the same hook/actions API so pages don't change.
+- The database is the user's own Supabase project and is read-only for schema: never create/alter/drop tables, views or policies; propose SQL to the user instead. Why: the user owns and manages the schema.
+- All data access runs in the browser through the generated Supabase client so RLS (rol_actual / usuario_actual_id) enforces permissions; no server functions or admin client. Why: every permission rule already lives in the database.
+- Signed-in pages live under `src/routes/_authenticated/` (ssr: false, loads the `usuarios` profile into route context); Administrador-only pages live under `_authenticated/_admin/`, which redirects other roles. Shared query options live in `src/lib/monitoreo.ts`.
