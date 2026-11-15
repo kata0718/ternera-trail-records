@@ -9,87 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as SanidadRouteImport } from './routes/sanidad'
-import { Route as TernerosRouteImport } from './routes/terneros'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SanidadRoute = SanidadRouteImport.update({
-  id: '/sanidad',
-  path: '/sanidad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TernerosRoute = TernerosRouteImport.update({
-  id: '/terneros',
-  path: '/terneros',
-  getParentRoute: () => rootRouteImport,
-} as any)
-
-export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/sanidad': typeof SanidadRoute
-  '/terneros': typeof TernerosRoute
-}
-export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/sanidad': typeof SanidadRoute
-  '/terneros': typeof TernerosRoute
-}
+export interface FileRoutesByFullPath {}
+export interface FileRoutesByTo {}
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/sanidad': typeof SanidadRoute
-  '/terneros': typeof TernerosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sanidad' | '/terneros'
+  fullPaths: never
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sanidad' | '/terneros'
-  id: '__root__' | '/' | '/sanidad' | '/terneros'
+  to: never
+  id: '__root__'
   fileRoutesById: FileRoutesById
 }
-export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  SanidadRoute: typeof SanidadRoute
-  TernerosRoute: typeof TernerosRoute
-}
+export interface RootRouteChildren {}
 
 declare module '@tanstack/react-router' {
-  interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sanidad': {
-      id: '/sanidad'
-      path: '/sanidad'
-      fullPath: '/sanidad'
-      preLoaderRoute: typeof SanidadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terneros': {
-      id: '/terneros'
-      path: '/terneros'
-      fullPath: '/terneros'
-      preLoaderRoute: typeof TernerosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-  }
+  interface FileRoutesByPath {}
 }
 
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  SanidadRoute: SanidadRoute,
-  TernerosRoute: TernerosRoute,
-}
+const rootRouteChildren: RootRouteChildren = {}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
