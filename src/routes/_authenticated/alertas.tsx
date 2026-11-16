@@ -22,7 +22,7 @@ export const Route = createFileRoute("/_authenticated/alertas")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  validateSearch: (s: Record<string, unknown>): { estado?: Estado } => ({
+  validateSearch: (s: Record<string, unknown>): { estado?: Estado | undefined } => ({
     estado: ESTADOS_ALERTA.includes(s.estado as Estado) ? (s.estado as Estado) : undefined,
   }),
   loaderDeps: ({ search }) => ({ estado: search.estado }),
