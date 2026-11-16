@@ -137,14 +137,13 @@ export const historialQuery = (fecha: string, corral: number | undefined) =>
     },
   });
 
-export const parametrosQuery = queryOptions({
-  queryKey: ["parametros"],
+export const corralesRangosQuery = queryOptions({
+  queryKey: ["corrales", "rangos"],
   queryFn: async () => {
     const { data, error } = await supabase
-      .from("parametro")
-      .select("id_parametro, id_corral, valor_minimo, valor_maximo, tipo_medicion(nombre, unidad_medida)")
-      .order("id_corral")
-      .order("id_tipo_medicion");
+      .from("corrales")
+      .select("id, nombre, temperatura_ideal, rango_temperatura, humedad_ideal, rango_humedad, ph_ideal, rango_ph")
+      .order("id");
     fallar(error);
     return data;
   },
