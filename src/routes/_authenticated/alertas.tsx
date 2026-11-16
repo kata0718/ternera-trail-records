@@ -23,10 +23,10 @@ export const Route = createFileRoute("/_authenticated/alertas")({
     ],
   }),
   validateSearch: (s: Record<string, unknown>): { estado?: Estado | undefined } => ({
-    estado: ESTADOS_ALERTA.includes(s.estado as Estado) ? (s.estado as Estado) : undefined,
+    estado: ESTADOS_ALERTA.includes(s["estado"] as Estado) ? (s["estado"] as Estado) : undefined,
   }),
   loaderDeps: ({ search }) => ({ estado: search.estado }),
-  loader: ({ context: { queryClient }, deps }) => queryClient.ensureQueryData(alertasQuery(deps.estado)),
+  loader: ({ context: { queryClient }, deps }) => queryClient.ensureQueryData(alertasQuery(deps["estado"])),
   errorComponent: RouteError,
   component: Alertas,
 });

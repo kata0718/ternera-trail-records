@@ -26,8 +26,8 @@ export const Route = createFileRoute("/_authenticated/historial")({
     ],
   }),
   validateSearch: (s: Record<string, unknown>): { corral?: number | undefined; fecha?: string | undefined } => {
-    const corral = Number(s.corral);
-    const fecha = typeof s.fecha === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.fecha) ? s.fecha : undefined;
+    const corral = Number(s["corral"]);
+    const fecha = typeof s["fecha"] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s["fecha"]) ? s["fecha"] : undefined;
     return { corral: Number.isInteger(corral) && corral > 0 ? corral : undefined, fecha };
   },
   loaderDeps: ({ search }) => ({ corral: search.corral, fecha: search.fecha }),
