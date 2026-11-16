@@ -702,6 +702,21 @@ export type Database = {
       }
     }
     Functions: {
+      clasificar_valor: {
+        Args: { p_id_parametro: number; p_valor: number }
+        Returns: string
+      }
+      limites_parametro: {
+        Args: { p_id: number }
+        Returns: {
+          corral_id: number
+          corral_nombre: string
+          ideal: number
+          rango: number
+          tipo_nombre: string
+          unidad: string
+        }[]
+      }
       rol_actual: { Args: never; Returns: string }
       simular_medicion: {
         Args: { p_corral: string; p_valor: number; p_variable: string }
