@@ -161,9 +161,9 @@ function EditorCorral({ corral, todos }: { corral: Corral; todos: Corral[] }) {
                   [v.rango, "Rango (±)"],
                 ] as const).map(([campo, etiqueta]) => (
                   <div key={campo} className="space-y-1.5">
-                    <Label htmlFor={`${corral.id}-${campo}`}>{etiqueta}</Label>
+                    <Label htmlFor={`corral-${corral.id}-${campo}`}>{etiqueta}</Label>
                     <Input
-                      id={`${corral.id}-${campo}`}
+                      id={`corral-${corral.id}-${campo}`}
                       inputMode="decimal"
                       value={textos[campo]}
                       aria-invalid={!!errores[campo]}
