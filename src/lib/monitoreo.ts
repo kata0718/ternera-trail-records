@@ -6,7 +6,7 @@ export type EstadoMedicion = "Verde" | "Amarillo" | "Rojo";
 export const ESTADOS_ALERTA = ["Activa", "Reconocida", "Resuelta"] as const;
 export const VARIABLES = ["Temperatura", "Humedad", "pH del agua"] as const;
 
-const REFRESCO_MS = 30_000;
+import { REFRESCO_MS } from "@/lib/seguimiento";
 
 function fallar(error: { message: string } | null): asserts error is null {
   if (error) throw new Error(error.message);
@@ -45,6 +45,7 @@ export const corralesQuery = queryOptions({
     fallar(error);
     return data;
   },
+  refetchInterval: REFRESCO_MS,
   staleTime: 5 * 60_000,
 });
 
@@ -76,7 +77,7 @@ export const alertasActivasQuery = queryOptions({
       .select("*")
       .order("fecha_deteccion", { ascending: false });
     fallar(error);
-    return data;
+    return data as (typeof data[number] & { recomendacion?: string | null })[];
   },
   refetchInterval: REFRESCO_MS,
 });
@@ -102,6 +103,7 @@ export const ternerosQuery = queryOptions({
     fallar(error);
     return data;
   },
+  refetchInterval: REFRESCO_MS,
 });
 
 export const alertasQuery = (estado: string | undefined) =>
@@ -112,7 +114,7 @@ export const alertasQuery = (estado: string | undefined) =>
       if (estado) q = q.eq("estado", estado);
       const { data, error } = await q;
       fallar(error);
-      return data;
+      return data as (typeof data[number] & { recomendacion?: string | null })[];
     },
     refetchInterval: REFRESCO_MS,
   });

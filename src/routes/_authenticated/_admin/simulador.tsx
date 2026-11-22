@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Loader2, Send, Thermometer } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,9 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PageHeader, RouteError } from "@/components/app/RouteError";
 import { VARIABLES, corralesQuery } from "@/lib/monitoreo";
+import { Switch } from "@/components/ui/switch";
+import { toast } from "sonner";
+import { cambiarSimulacion, simuladorEstadoQuery } from "@/lib/seguimiento";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/_admin/simulador")({
@@ -41,6 +44,11 @@ type Accion =
 function Simulador() {
   const { data: corrales } = useSuspenseQuery(corralesQuery);
   const queryClient = useQueryClient();
+  const automatico = useQuery(simuladorEstadoQuery);
+  const cambiar = useMutation({ mutationFn: cambiarSimulacion,
+    onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ["simulador-estado"] }); toast.success("Simulación automática actualizada"); },
+    onError: (e) => toast.error(e.message),
+  });
   const [resultados, setResultados] = useState<Resultado[]>([]);
   const [corral, setCorral] = useState(corrales[0]?.nombre ?? "");
   const [variable, setVariable] = useState<string>(VARIABLES[0]);
@@ -87,6 +95,11 @@ function Simulador() {
     <div>
       <PageHeader titulo="Simulador" descripcion="Envía mediciones de prueba. La base de datos calcula el estado y crea las alertas." />
 
+      <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border bg-card p-5 shadow-field">
+        <div><h2 className="text-xl">Simulación automática</h2><p className="mt-1 text-sm text-muted-foreground">Genera mediciones aleatorias cada minuto</p>
+        <p className="mt-2 text-xs text-muted-foreground" role="status">{automatico.isPending ? "Consultando estado…" : automatico.error ? automatico.error.message : automatico.data ? "Activa" : "Detenida"}</p></div>
+        <Switch aria-label="Simulación automática" checked={automatico.data === true} disabled={automatico.isPending || automatico.isError || cambiar.isPending} onCheckedChange={v => cambiar.mutate(v)} />
+      </section>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">
           <section className="rounded-lg border bg-card p-5">

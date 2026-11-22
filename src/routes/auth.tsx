@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Loader2, Warehouse } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -56,13 +56,11 @@ function Auth() {
     <div className="flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center text-center">
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary text-primary-foreground">
-            <Warehouse className="h-6 w-6" />
-          </span>
-          <h1 className="mt-4 text-xl font-bold">Monitoreo de la ternerera</h1>
+          <img src="/ternero-logo.png" alt="Ternero San Carlos" className="h-24 w-24 rounded-full" />
+          <h1 className="mt-4 font-display text-3xl font-medium">Ternerera San Carlos</h1>
           <p className="text-sm text-muted-foreground">Fundo San Carlos</p>
         </div>
-        <form onSubmit={entrar} className="space-y-4 rounded-lg border bg-card p-6">
+        <form onSubmit={entrar} className="space-y-4 rounded-lg border bg-card p-6 shadow-field">
           <div className="space-y-1.5">
             <Label htmlFor="correo">Correo</Label>
             <Input id="correo" type="email" autoComplete="email" required value={correo} onChange={(e) => setCorreo(e.target.value)} />

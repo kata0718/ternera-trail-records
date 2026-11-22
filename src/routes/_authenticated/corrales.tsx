@@ -40,7 +40,7 @@ function Corrales() {
 
   return (
     <div>
-      <PageHeader titulo="Corrales" descripcion="Último valor registrado de cada variable. Se actualiza cada 30 segundos." />
+      <PageHeader titulo="Corrales" descripcion="Último valor registrado de cada variable. Se actualiza cada 10 segundos." />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {corrales.map((c) => {
           const propias = lecturas.filter((l) => l.id_corral === c.id);

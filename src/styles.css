@@ -10,6 +10,12 @@
 
 @theme inline {
   --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --color-forest: var(--forest);
+  --color-forest-foreground: var(--forest-foreground);
+  --color-forest-muted: var(--forest-muted);
+  --color-forest-active: var(--forest-active);
+  --shadow-field: 0 4px 24px var(--field-shadow);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -61,7 +67,12 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.5rem;
+  --forest: #1E4D38;
+  --forest-foreground: oklch(0.98 0.008 120);
+  --forest-muted: oklch(0.8 0.03 145);
+  --forest-active: oklch(0.44 0.065 160);
+  --field-shadow: oklch(0.3 0.025 150 / 0.055);
   /* Fondo #F6F7F4, verde principal #2F6B4F */
   --background: oklch(0.975 0.004 121.6);
   --foreground: oklch(0.25 0.02 160);
@@ -125,3 +136,13 @@
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
+
+@layer base {
+  h1, h2 { font-family: var(--font-display); color: var(--forest); font-weight: 550; letter-spacing: 0; }
+  button, a, input { letter-spacing: 0; }
+  main > div { animation: field-appear 350ms ease-out; }
+  main article { box-shadow: var(--shadow-field); }
+  .tabular { transition: color 250ms ease; }
+}
+@keyframes field-appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { EstadoAlertaBadge, SeveridadBadge } from "@/components/app/EstadoBadge";
 import { PageHeader, RouteError } from "@/components/app/RouteError";
 import { ESTADOS_ALERTA, alertasQuery, formatearFechaHora } from "@/lib/monitoreo";
+import { Recomendacion } from "@/components/app/Recomendacion";
+import { EstadoVacio } from "@/components/app/EstadoVacio";
 import { cn } from "@/lib/utils";
 
 type Estado = (typeof ESTADOS_ALERTA)[number];
@@ -40,9 +42,10 @@ function Alertas() {
 
   const reconocer = useMutation({
     mutationFn: async (id: string) => {
+      if (!perfil) throw new Error("No tienes un perfil activo.");
       const { data, error } = await supabase
         .from("alertas")
-        .update({ estado: "Reconocida", reconocida_por: perfil!.id, fecha_reconocimiento: new Date().toISOString() })
+        .update({ estado: "Reconocida", reconocida_por: perfil.id, fecha_reconocimiento: new Date().toISOString() })
         .eq("id", id)
         .eq("estado", "Activa")
         .select("id");
@@ -64,23 +67,23 @@ function Alertas() {
 
       <div role="tablist" aria-label="Filtrar por estado" className="mb-4 flex flex-wrap gap-2">
         {filtros.map((f) => (
-          <button
+          <Button
             key={f ?? "todas"}
             role="tab"
             aria-selected={estado === f}
             onClick={() => navigate({ search: { estado: f } })}
             className={cn(
-              "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
+              "rounded-md border px-3 py-1.5 text-sm font-medium transition-colors",
               estado === f ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
             )}
           >
             {f ?? "Todas"}
-          </button>
+          </Button>
         ))}
       </div>
 
       <div className="overflow-hidden rounded-lg border bg-card">
-        {alertas.length === 0 && <p className="p-6 text-sm text-muted-foreground">No hay alertas con este filtro.</p>}
+        {alertas.length === 0 && <EstadoVacio mensaje="No hay alertas con este filtro. Todo tranquilo por aquí." />}
         <ul className="divide-y">
           {alertas.map((a) => (
             <li key={a.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -90,7 +93,9 @@ function Alertas() {
                   <EstadoAlertaBadge estado={a.estado} />
                   <span className="text-xs text-muted-foreground">{formatearFechaHora(a.fecha_deteccion)}</span>
                 </div>
+                <p className="text-sm font-semibold text-primary">{a.corral}</p>
                 <p className="font-medium">{a.mensaje}</p>
+                <Recomendacion texto={a.recomendacion} />
                 {a.estado !== "Activa" && a.reconocida_por && (
                   <p className="text-xs text-muted-foreground">
                     Reconocida por {a.reconocida_por} el {formatearFechaHora(a.fecha_reconocimiento)}
@@ -102,7 +107,7 @@ function Alertas() {
                   variant="outline"
                   className="shrink-0"
                   disabled={reconocer.isPending && reconocer.variables === a.id}
-                  onClick={() => reconocer.mutate(a.id!)}
+                  onClick={() => { if (a.id) reconocer.mutate(a.id); }}
                 >
                   {reconocer.isPending && reconocer.variables === a.id ? <Loader2 className="animate-spin" /> : <Check />}
                   Reconocer
