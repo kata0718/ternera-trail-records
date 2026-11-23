@@ -45,8 +45,9 @@ export type Database = {
           fecha_reconocimiento: string | null
           id: string
           id_corral: number
-          id_medicion: string
+          id_medicion: number
           mensaje: string
+          recomendacion: string | null
           reconocida_por: string | null
           severidad: string
           unidad: string
@@ -60,8 +61,9 @@ export type Database = {
           fecha_reconocimiento?: string | null
           id?: string
           id_corral: number
-          id_medicion: string
+          id_medicion: number
           mensaje: string
+          recomendacion?: string | null
           reconocida_por?: string | null
           severidad: string
           unidad: string
@@ -75,8 +77,9 @@ export type Database = {
           fecha_reconocimiento?: string | null
           id?: string
           id_corral?: number
-          id_medicion?: string
+          id_medicion?: number
           mensaje?: string
+          recomendacion?: string | null
           reconocida_por?: string | null
           severidad?: string
           unidad?: string
@@ -97,6 +100,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_ultima_lectura"
             referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "alertas_id_medicion_fkey"
+            columns: ["id_medicion"]
+            isOneToOne: true
+            referencedRelation: "medicion"
+            referencedColumns: ["id_medicion"]
           },
           {
             foreignKeyName: "alertas_reconocida_por_fkey"
@@ -706,6 +716,7 @@ export type Database = {
         Args: { p_id_parametro: number; p_valor: number }
         Returns: string
       }
+      generar_mediciones: { Args: never; Returns: number }
       limites_parametro: {
         Args: { p_id: number }
         Returns: {
