@@ -1,5 +1,4 @@
-import { Lightbulb } from "lucide-react";
+import { ClipboardCheck } from "lucide-react";
 export function Recomendacion({ texto }: { texto: string | null | undefined }) {
-  if (!texto) return null;
-  return <aside className="mt-3 rounded-md border border-amarillo/30 bg-amarillo-soft p-3 text-amarillo-fg"><p className="flex items-center gap-2 text-xs font-bold"><Lightbulb className="h-4 w-4" />Qué hacer</p><p className="mt-1 text-sm leading-relaxed">{texto}</p></aside>;
+  return <aside className="mt-3 border-l-4 border-amarillo bg-amarillo-soft p-4 text-amarillo-fg"><p className="flex items-center gap-2 text-xs font-bold"><ClipboardCheck className="h-4 w-4 shrink-0" />Qué hacer</p><p className="mt-2 whitespace-pre-line text-sm leading-relaxed">{texto?.trim() || "Esta alerta aún no tiene indicaciones registradas. Informa al encargado y revisa el corral."}</p>{texto?.trim() && <p className="mt-3 border-t border-amarillo/30 pt-2 text-xs leading-relaxed">Sigue el protocolo del fundo y consulta al veterinario ante síntomas. Usa cal o desinfectantes solo con su indicación y sin terneros presentes.</p>}</aside>;
 }

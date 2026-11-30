@@ -40,7 +40,7 @@ export function AvisosCriticos({ usuario }: { usuario: string }) {
     for (const a of nuevas) {
       avisos.current.push(`critica-${a.id}`);
       const valor = `${formatearNumero(a.valor, 2)}${formatearUnidad(a.unidad)}`;
-      toast.custom(id => <div role="alert" className="w-full max-w-sm rounded-lg border border-rojo bg-rojo-soft p-4 text-rojo-fg shadow-field"><div className="flex items-start justify-between gap-3"><div><p className="flex items-center gap-2 text-sm font-bold"><BellRing className="h-4 w-4" />Alerta Crítica · {a.corral}</p><p className="mt-2 text-sm">{a.variable}: <strong>{valor}</strong></p></div><Button variant="ghost" size="icon" aria-label="Cerrar alerta crítica" className="h-7 w-7 shrink-0 text-rojo-fg" onClick={() => toast.dismiss(id)}><X /></Button></div><Recomendacion texto={a.recomendacion} /></div>, { id: `critica-${a.id}`, duration: Infinity });
+       toast.custom(id => <div role="alert" className="max-h-[75dvh] w-full max-w-sm overflow-y-auto rounded-lg border border-rojo bg-rojo-soft p-4 text-rojo-fg shadow-field"><div className="flex items-start justify-between gap-3"><div><p className="flex items-center gap-2 text-sm font-bold"><BellRing className="h-4 w-4 shrink-0" />Alerta Crítica · {a.corral}</p><p className="mt-2 text-sm">{a.variable}: <strong>{valor}</strong></p></div><Button variant="ghost" size="icon" aria-label="Cerrar alerta crítica" className="h-7 w-7 shrink-0 text-rojo-fg" onClick={() => toast.dismiss(id)}><X /></Button></div><Recomendacion texto={a.recomendacion} /></div>, { id: `critica-${a.id}`, duration: Infinity });
       if (audio.current?.state === "running") {
         const ctx = audio.current;
         const oscillator = ctx.createOscillator(); const gain = ctx.createGain();

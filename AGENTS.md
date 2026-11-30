@@ -35,3 +35,5 @@ use the editor.
 - Signed-in pages live under `src/routes/_authenticated/` (ssr: false, loads the `usuarios` profile into route context); Administrador-only pages live under `_authenticated/_admin/`, which redirects other roles. Shared query options live in `src/lib/monitoreo.ts`.
 - Browser tracking queries and pure chart/alert normalization live in `src/lib/seguimiento.ts`; keep new-view adapters separate from integration-generated types so schema ownership stays external.
 - Mount one critical-alert observer in the authenticated shell, baseline existing alerts on entry, and deduplicate by ID; this avoids duplicate notifications across pages and devices.
+- Enrich both alert view queries with ID-batched browser reads of `alertas.recomendacion`; the externally managed views omit the guidance, so its source stays in the database under RLS.
+- Keep appearance in one root provider with validated browser-local preferences and semantic CSS overrides; system mode follows device changes and status colors never change with the selected palette.

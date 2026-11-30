@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Apariencia } from "@/components/app/Apariencia";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -53,7 +54,8 @@ function Auth() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
+    <div className="relative flex min-h-screen items-center justify-center p-4 pt-20">
+      <div className="absolute right-4 top-4"><Apariencia /></div>
       <div className="w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center text-center">
           <img src="/ternero-logo.png" alt="Ternero San Carlos" className="h-24 w-24 rounded-full" />

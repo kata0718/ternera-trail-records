@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { conRecomendaciones } from "@/lib/recomendaciones";
 
 export type Rol = "Administrador" | "Encargado";
 export type EstadoMedicion = "Verde" | "Amarillo" | "Rojo";
@@ -77,7 +78,7 @@ export const alertasActivasQuery = queryOptions({
       .select("*")
       .order("fecha_deteccion", { ascending: false });
     fallar(error);
-    return data as (typeof data[number] & { recomendacion?: string | null })[];
+    return conRecomendaciones(data);
   },
   refetchInterval: REFRESCO_MS,
 });
@@ -114,7 +115,7 @@ export const alertasQuery = (estado: string | undefined) =>
       if (estado) q = q.eq("estado", estado);
       const { data, error } = await q;
       fallar(error);
-      return data as (typeof data[number] & { recomendacion?: string | null })[];
+      return conRecomendaciones(data);
     },
     refetchInterval: REFRESCO_MS,
   });
