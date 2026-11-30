@@ -98,6 +98,27 @@ export type Database = {
             foreignKeyName: "alertas_id_corral_fkey"
             columns: ["id_corral"]
             isOneToOne: false
+            referencedRelation: "v_alertas_resumen"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "alertas_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "v_mediciones_detalle"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "alertas_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "v_promedio_hora_corral"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "alertas_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
             referencedRelation: "v_ultima_lectura"
             referencedColumns: ["id_corral"]
           },
@@ -106,6 +127,20 @@ export type Database = {
             columns: ["id_medicion"]
             isOneToOne: true
             referencedRelation: "medicion"
+            referencedColumns: ["id_medicion"]
+          },
+          {
+            foreignKeyName: "alertas_id_medicion_fkey"
+            columns: ["id_medicion"]
+            isOneToOne: true
+            referencedRelation: "v_mediciones_detalle"
+            referencedColumns: ["id_medicion"]
+          },
+          {
+            foreignKeyName: "alertas_id_medicion_fkey"
+            columns: ["id_medicion"]
+            isOneToOne: true
+            referencedRelation: "v_mediciones_recientes"
             referencedColumns: ["id_medicion"]
           },
           {
@@ -229,6 +264,27 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "corrales"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dispositivo_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "v_alertas_resumen"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "dispositivo_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "v_mediciones_detalle"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "dispositivo_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "v_promedio_hora_corral"
+            referencedColumns: ["id_corral"]
           },
           {
             foreignKeyName: "dispositivo_id_corral_fkey"
@@ -395,6 +451,27 @@ export type Database = {
             foreignKeyName: "parametro_id_corral_fkey"
             columns: ["id_corral"]
             isOneToOne: false
+            referencedRelation: "v_alertas_resumen"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "parametro_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "v_mediciones_detalle"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "parametro_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "v_promedio_hora_corral"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "parametro_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
             referencedRelation: "v_ultima_lectura"
             referencedColumns: ["id_corral"]
           },
@@ -511,6 +588,27 @@ export type Database = {
             foreignKeyName: "terneros_id_corral_actual_fkey"
             columns: ["id_corral_actual"]
             isOneToOne: false
+            referencedRelation: "v_alertas_resumen"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "terneros_id_corral_actual_fkey"
+            columns: ["id_corral_actual"]
+            isOneToOne: false
+            referencedRelation: "v_mediciones_detalle"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "terneros_id_corral_actual_fkey"
+            columns: ["id_corral_actual"]
+            isOneToOne: false
+            referencedRelation: "v_promedio_hora_corral"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "terneros_id_corral_actual_fkey"
+            columns: ["id_corral_actual"]
+            isOneToOne: false
             referencedRelation: "v_ultima_lectura"
             referencedColumns: ["id_corral"]
           },
@@ -574,6 +672,27 @@ export type Database = {
             foreignKeyName: "traslados_corral_id_corral_destino_fkey"
             columns: ["id_corral_destino"]
             isOneToOne: false
+            referencedRelation: "v_alertas_resumen"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "traslados_corral_id_corral_destino_fkey"
+            columns: ["id_corral_destino"]
+            isOneToOne: false
+            referencedRelation: "v_mediciones_detalle"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "traslados_corral_id_corral_destino_fkey"
+            columns: ["id_corral_destino"]
+            isOneToOne: false
+            referencedRelation: "v_promedio_hora_corral"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "traslados_corral_id_corral_destino_fkey"
+            columns: ["id_corral_destino"]
+            isOneToOne: false
             referencedRelation: "v_ultima_lectura"
             referencedColumns: ["id_corral"]
           },
@@ -583,6 +702,27 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "corrales"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "traslados_corral_id_corral_origen_fkey"
+            columns: ["id_corral_origen"]
+            isOneToOne: false
+            referencedRelation: "v_alertas_resumen"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "traslados_corral_id_corral_origen_fkey"
+            columns: ["id_corral_origen"]
+            isOneToOne: false
+            referencedRelation: "v_mediciones_detalle"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "traslados_corral_id_corral_origen_fkey"
+            columns: ["id_corral_origen"]
+            isOneToOne: false
+            referencedRelation: "v_promedio_hora_corral"
+            referencedColumns: ["id_corral"]
           },
           {
             foreignKeyName: "traslados_corral_id_corral_origen_fkey"
@@ -671,6 +811,26 @@ export type Database = {
         }
         Relationships: []
       }
+      v_alertas_por_hora: {
+        Row: {
+          cantidad: number | null
+          hora: string | null
+          severidad: string | null
+        }
+        Relationships: []
+      }
+      v_alertas_resumen: {
+        Row: {
+          corral: string | null
+          estado: string | null
+          id_corral: number | null
+          severidad: string | null
+          total: number | null
+          ultima_alerta: string | null
+          variable: string | null
+        }
+        Relationships: []
+      }
       v_catalogo_corrales: {
         Row: {
           corral: string | null
@@ -685,6 +845,92 @@ export type Database = {
         Row: {
           corral: string | null
           ultima_medicion: string | null
+        }
+        Relationships: []
+      }
+      v_mediciones_detalle: {
+        Row: {
+          corral: string | null
+          estado: string | null
+          fecha_hora: string | null
+          id_corral: number | null
+          id_medicion: number | null
+          tipo: string | null
+          unidad_medida: string | null
+          valor: number | null
+          valor_maximo: number | null
+          valor_minimo: number | null
+        }
+        Relationships: []
+      }
+      v_mediciones_recientes: {
+        Row: {
+          corral: string | null
+          estado: string | null
+          fecha_hora: string | null
+          id_corral: number | null
+          id_medicion: number | null
+          valor: number | null
+          variable: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "parametro_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "corrales"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "parametro_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "v_alertas_resumen"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "parametro_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "v_mediciones_detalle"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "parametro_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "v_promedio_hora_corral"
+            referencedColumns: ["id_corral"]
+          },
+          {
+            foreignKeyName: "parametro_id_corral_fkey"
+            columns: ["id_corral"]
+            isOneToOne: false
+            referencedRelation: "v_ultima_lectura"
+            referencedColumns: ["id_corral"]
+          },
+        ]
+      }
+      v_promedio_hora_corral: {
+        Row: {
+          corral: string | null
+          hora: string | null
+          id_corral: number | null
+          maximo: number | null
+          minimo: number | null
+          n_mediciones: number | null
+          promedio: number | null
+          tipo: string | null
+          unidad_medida: string | null
+        }
+        Relationships: []
+      }
+      v_promedio_minuto: {
+        Row: {
+          estado: string | null
+          minuto: string | null
+          promedio: number | null
+          variable: string | null
         }
         Relationships: []
       }
@@ -717,6 +963,15 @@ export type Database = {
         Returns: string
       }
       generar_mediciones: { Args: never; Returns: number }
+      generar_recomendacion: {
+        Args: {
+          p_ideal: number
+          p_severidad: string
+          p_valor: number
+          p_variable: string
+        }
+        Returns: string
+      }
       limites_parametro: {
         Args: { p_id: number }
         Returns: {
@@ -729,10 +984,14 @@ export type Database = {
         }[]
       }
       rol_actual: { Args: never; Returns: string }
+      simulador_automatico: { Args: { p_activo: boolean }; Returns: boolean }
+      simulador_estado: { Args: never; Returns: boolean }
+      simular_alerta_roja: { Args: never; Returns: string }
       simular_medicion: {
         Args: { p_corral: string; p_valor: number; p_variable: string }
         Returns: string
       }
+      simular_mediciones: { Args: never; Returns: number }
       simular_ronda: { Args: { p_anomalias?: number }; Returns: string }
       usuario_actual_id: { Args: never; Returns: string }
     }
