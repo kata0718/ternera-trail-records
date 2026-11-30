@@ -10,7 +10,7 @@ import { ESTADOS_ALERTA, alertasQuery, formatearFechaHora } from "@/lib/monitore
 import { Recomendacion } from "@/components/app/Recomendacion";
 import { EstadoVacio } from "@/components/app/EstadoVacio";
 import { cn } from "@/lib/utils";
-import { recomendacionCuidador } from "@/lib/seguimiento";
+import { recomendacionDesdeMensaje } from "@/lib/seguimiento";
 
 type Estado = (typeof ESTADOS_ALERTA)[number];
 
@@ -96,7 +96,7 @@ function Alertas() {
                 </div>
                 <p className="text-sm font-semibold text-primary">{a.corral}</p>
                 <p className="font-medium">{a.mensaje}</p>
-                <Recomendacion texto={recomendacionCuidador(a.variable, a.valor, a.recomendacion)} />
+                <Recomendacion texto={recomendacionDesdeMensaje(a.mensaje, a.recomendacion)} />
                 {a.estado !== "Activa" && a.reconocida_por && (
                   <p className="text-xs text-muted-foreground">
                     Reconocida por {a.reconocida_por} el {formatearFechaHora(a.fecha_reconocimiento)}

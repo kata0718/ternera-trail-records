@@ -88,3 +88,11 @@ export function recomendacionCuidador(variable: string | null | undefined, valor
     : "Humedad baja: puede haber polvo; humedece levemente el pasillo, revisa que la cama no levante polvo y asegura agua fresca disponible.";
   return null;
 }
+// The alerts list view has no variable/value columns, so read them from the alert message.
+export function recomendacionDesdeMensaje(mensaje: string | null | undefined, recomendacionBD?: string | null) {
+  const m = (mensaje ?? "").toLowerCase();
+  const variable = m.includes("ph") ? "ph" : m.includes("temp") ? "temperatura" : m.includes("hum") ? "humedad" : null;
+  const num = m.match(/-?\d+(?:[.,]\d+)?/);
+  const valor = num ? Number(num[0].replace(",", ".")) : null;
+  return recomendacionCuidador(variable, valor, recomendacionBD);
+}
