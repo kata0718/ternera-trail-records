@@ -72,4 +72,19 @@ export async function cambiarSimulacion(activo: boolean) {
   // The control remains disabled until simulador_estado can confirm availability.
   const { error } = await vistas.rpc("simulador_automatico", { p_activo: activo });
   if (error) throw new Error("No se pudo cambiar la simulación automática: " + error.message);
+}// Practical calf-care guidance used when the database does not provide a recommendation.
+export function recomendacionCuidador(variable: string | null | undefined, valor: number | null | undefined, recomendacionBD?: string | null) {
+  if (recomendacionBD) return recomendacionBD;
+  if (!variable || valor == null) return null;
+  const v = normalizarVariable(variable);
+  if (v === "ph") return valor > 7.5
+    ? "pH del agua alto: vacía y limpia el bebedero, rellénalo con agua fresca y revisa la fuente de agua. Si se repite, avisa para revisar el tratamiento del agua."
+    : "pH del agua bajo: cambia el agua del bebedero, lávalo para quitar restos de leche o alimento fermentado y revisa que no entren desinfectantes ácidos.";
+  if (v.startsWith("temp")) return valor > 20
+    ? "Temperatura alta: abre cortinas y ventanas para ventilar, da sombra, asegura agua fresca y abundante, y evita manejar a los terneros en las horas de más calor. Observa si jadean o están decaídos."
+    : "Temperatura baja: cierra corrientes de aire, agrega cama seca de paja abundante, pon capas o chaquetas a los terneros pequeños y ofrece la leche tibia. Revisa que no tiriten.";
+  if (v.startsWith("hum")) return valor > 70
+    ? "Humedad alta: mejora la ventilación sin crear corrientes, cambia la cama mojada por paja seca, revisa fugas en bebederos y retira el estiércol acumulado."
+    : "Humedad baja: puede haber polvo; humedece levemente el pasillo, revisa que la cama no levante polvo y asegura agua fresca disponible.";
+  return null;
 }
