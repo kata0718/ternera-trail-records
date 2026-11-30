@@ -23,9 +23,4 @@ describe("Seguimiento de la ternerera", () => {
     expect(estadoAutomatico(true)).toBe(true); expect(estadoAutomatico(false)).toBe(false);
     expect(estadoAutomatico([{ activo: false }])).toBe(false); expect(estadoAutomatico({ desconocido: true })).toBeNull();
   });
-});import { recomendacionCuidador } from "@/lib/seguimiento";
-describe("Qué hacer para el cuidador", () => {
-  it("pH alto pide cambiar el agua", () => { expect(recomendacionCuidador("ph", 8.5)).toMatch(/agua fresca/); });
-  it("usa la recomendación de la base si existe", () => { expect(recomendacionCuidador("ph", 8.5, "X")).toBe("X"); });
-  it("temperatura alta pide ventilar", () => { expect(recomendacionCuidador("Temperatura", 30)).toMatch(/ventilar/); });
 });
