@@ -37,3 +37,4 @@ use the editor.
 - Mount one critical-alert observer in the authenticated shell, baseline existing alerts on entry, and deduplicate by ID; this avoids duplicate notifications across pages and devices.
 - Enrich both alert view queries with ID-batched browser reads of `alertas.recomendacion`; the externally managed views omit the guidance, so its source stays in the database under RLS.
 - Keep appearance in one root provider with validated browser-local preferences and semantic CSS overrides; system mode follows device changes and status colors never change with the selected palette.
+- Render the shared calf logo using an alpha mask from the original bitmap and semantic foreground/background tokens; the same artwork follows palette changes on sign-in and every navigation layout.

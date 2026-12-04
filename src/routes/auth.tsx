@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Apariencia } from "@/components/app/Apariencia";
+import { LogoTernero } from "@/components/app/LogoTernero";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -58,7 +59,7 @@ function Auth() {
       <div className="absolute right-4 top-4"><Apariencia /></div>
       <div className="w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center text-center">
-          <img src="/ternero-logo.png" alt="Ternero San Carlos" className="h-24 w-24 rounded-full" />
+          <LogoTernero className="h-24 w-24" />
           <h1 className="mt-4 font-display text-3xl font-medium">Ternerera San Carlos</h1>
           <p className="text-sm text-muted-foreground">Fundo San Carlos</p>
         </div>

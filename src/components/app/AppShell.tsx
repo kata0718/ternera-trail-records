@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { AvisosCriticos, useCriticas } from "@/components/app/AvisosCriticos";
 import { Apariencia } from "@/components/app/Apariencia";
+import { LogoTernero } from "@/components/app/LogoTernero";
 import type { Perfil } from "@/lib/monitoreo";
 const enlaces = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, admin: false },
@@ -17,7 +18,7 @@ const enlaces = [
   { to: "/usuarios", label: "Usuarios", icon: Users, admin: true },
   { to: "/simulador", label: "Simulador", icon: FlaskConical, admin: true },
 ] as const;
-function Marca() { return <div className="flex items-center gap-3"><img src="/ternero-logo.png" alt="" className="h-12 w-12 shrink-0 rounded-full" /><div><p className="font-display text-lg leading-tight text-forest-foreground">Ternerera<br />San Carlos</p><p className="mt-1 text-[10px] uppercase text-forest-muted">Fundo San Carlos</p></div></div>; }
+function Marca() { return <div className="flex items-center gap-3"><LogoTernero decorativo className="h-12 w-12" /><div><p className="font-display text-lg leading-tight text-forest-foreground">Ternerera<br />San Carlos</p><p className="mt-1 text-[10px] uppercase text-forest-muted">Fundo San Carlos</p></div></div>; }
 function Cuenta({ cantidad }: { cantidad: number }) { return cantidad > 0 ? <span aria-label={`${cantidad} alertas críticas activas`} className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-rojo px-1 text-[10px] font-bold text-destructive-foreground">{cantidad}</span> : null; }
 function Navegacion({ perfil, cantidad, alNavegar }: { perfil: Perfil; cantidad: number; alNavegar?: () => void }) {
   return <nav className="flex flex-col gap-1.5">{enlaces.filter(e => !e.admin || perfil.rol === "Administrador").map((e,i,arr) => <div key={e.to}>{e.admin && !arr[i-1]?.admin && <p className="mb-2 mt-7 px-3 text-[10px] font-semibold uppercase text-forest-muted">Administración</p>}<Link to={e.to} onClick={alNavegar} activeOptions={{ exact: e.to === "/" }} className="flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium text-forest-muted transition-colors hover:bg-forest-active hover:text-forest-foreground data-[status=active]:bg-forest-active data-[status=active]:text-forest-foreground"><e.icon className="h-[18px] w-[18px]" strokeWidth={1.6} />{e.label}{e.to === "/alertas" && <Cuenta cantidad={cantidad} />}</Link></div>)}</nav>;

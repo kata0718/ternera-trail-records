@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { COLORES, esOscuro, leerPreferencias } from "@/lib/apariencia";
 
 describe("Preferencias de apariencia", () => {
-  it("ofrece cuatro colores", () => { expect(COLORES).toEqual(["verde", "azul", "terracota", "grafito"]); });
+  it("ofrece cuatro colores sin la paleta gris", () => { expect(COLORES).toEqual(["verde", "azul", "terracota", "morado"]); });
+  it("reemplaza la elección gris guardada por morado sin cambiar el modo", () => { expect(leerPreferencias('{"modo":"oscuro","color":"grafito"}')).toEqual({ modo: "oscuro", color: "morado" }); });
+  it("conserva la elección morada al leerla de nuevo", () => { expect(leerPreferencias('{"modo":"claro","color":"morado"}')).toEqual({ modo: "claro", color: "morado" }); });
   it("usa por defecto el tema del dispositivo y el verde", () => { expect(leerPreferencias(null)).toEqual({ modo: "sistema", color: "verde" }); });
   it("conserva la elección al leerla de nuevo", () => { expect(leerPreferencias(JSON.stringify({ modo: "oscuro", color: "azul" }))).toEqual({ modo: "oscuro", color: "azul" }); });
   it("el modo predeterminado sigue al dispositivo", () => { expect(esOscuro("sistema", true)).toBe(true); expect(esOscuro("sistema", false)).toBe(false); });

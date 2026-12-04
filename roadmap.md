@@ -7,4 +7,5 @@
 - [x] Recomendaciones: leer alertas.recomendacion por ID junto con las vistas existentes, sin cambiar la base, y mostrarlas en lista y notificaciones.
 - [ ] Simulación automática real: faltan simulador_automatico y simulador_estado; control preparado y probado con respuestas simuladas.
 - [ ] Prueba con cuenta real: Supabase externo no permite generar una sesión de comprobación.
-- [ ] Apariencia: modos claro, oscuro y predeterminado; cuatro paletas, preferencias guardadas y comprobación en computador y celular.
+- [x] Apariencia: modos claro, oscuro y predeterminado; cuatro paletas, preferencias guardadas y comprobación en computador y celular.
+- [x] Icono del ternero y de apariencia en el color elegido; gris reemplazado por morado, cambio y persistencia comprobados en computador y celular.

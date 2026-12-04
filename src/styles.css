@@ -18,7 +18,7 @@
   --color-paleta-verde: oklch(0.479 0.078 161.1);
   --color-paleta-azul: oklch(0.48 0.12 250);
   --color-paleta-terracota: oklch(0.48 0.12 35);
-  --color-paleta-grafito: oklch(0.42 0.015 260);
+  --color-paleta-morado: oklch(0.479 0.11 310);
   --color-paleta-foreground: oklch(0.99 0 0);
   --shadow-field: 0 4px 24px var(--field-shadow);
   --radius-sm: calc(var(--radius) - 4px);
@@ -131,8 +131,8 @@
 
 :root[data-color="azul"] { --brand-hue: 250; --brand-chroma: 0.12; }
 :root[data-color="terracota"] { --brand-hue: 35; --brand-chroma: 0.12; }
-:root[data-color="grafito"] { --brand-hue: 260; --brand-chroma: 0.015; }
-:root[data-color="azul"], :root[data-color="terracota"], :root[data-color="grafito"] {
+:root[data-color="morado"] { --brand-hue: 310; --brand-chroma: 0.11; }
+:root[data-color="azul"], :root[data-color="terracota"], :root[data-color="morado"] {
   --forest: oklch(0.31 var(--brand-chroma) var(--brand-hue));
   --forest-active: oklch(0.43 var(--brand-chroma) var(--brand-hue));
   --forest-muted: oklch(0.82 0.025 var(--brand-hue));
@@ -190,6 +190,11 @@
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+.ternero-mark {
+  mask: url("/ternero-mark.png") center / contain no-repeat;
+  -webkit-mask: url("/ternero-mark.png") center / contain no-repeat;
 }
 
 @layer base {
