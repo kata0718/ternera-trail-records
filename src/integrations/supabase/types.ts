@@ -19,6 +19,7 @@ export type Database = {
           id_usuario: string
           nivel_acceso: number
         }
+        ComputedFields: never
         Insert: {
           id_usuario: string
           nivel_acceso: number
@@ -54,6 +55,7 @@ export type Database = {
           valor: number
           variable: string
         }
+        ComputedFields: never
         Insert: {
           descripcion_rango?: string | null
           estado?: string
@@ -175,6 +177,7 @@ export type Database = {
           temperatura_ideal: number
           ubicacion: string | null
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           capacidad: number
@@ -239,6 +242,7 @@ export type Database = {
           token_hash: string
           ultima_conexion: string | null
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           fecha_creacion?: string
@@ -300,6 +304,7 @@ export type Database = {
           cargo: string
           id_usuario: string
         }
+        ComputedFields: never
         Insert: {
           cargo: string
           id_usuario: string
@@ -323,6 +328,7 @@ export type Database = {
           id_estado_alerta: number
           nombre: string
         }
+        ComputedFields: never
         Insert: {
           id_estado_alerta?: number
           nombre: string
@@ -338,6 +344,7 @@ export type Database = {
           id_estado: number
           nombre: string
         }
+        ComputedFields: never
         Insert: {
           id_estado?: number
           nombre: string
@@ -353,6 +360,7 @@ export type Database = {
           configuracion_inicial_usada: boolean
           id: number
         }
+        ComputedFields: never
         Insert: {
           configuracion_inicial_usada?: boolean
           id: number
@@ -371,6 +379,7 @@ export type Database = {
           id_parametro: number
           valor: number
         }
+        ComputedFields: never
         Insert: {
           fecha_hora?: string
           id_estado: number
@@ -407,6 +416,7 @@ export type Database = {
           fecha_aplicacion: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           fecha_aplicacion?: string
           version: string
@@ -425,6 +435,7 @@ export type Database = {
           valor_maximo: number
           valor_minimo: number
         }
+        ComputedFields: never
         Insert: {
           id_corral: number
           id_parametro?: number
@@ -492,6 +503,7 @@ export type Database = {
           id_registro: number
           id_usuario: string
         }
+        ComputedFields: never
         Insert: {
           accion: string
           entidad_afectada?: string | null
@@ -524,6 +536,7 @@ export type Database = {
           id: string
           id_usuario: string
         }
+        ComputedFields: never
         Insert: {
           fecha_creacion?: string
           fecha_expiracion: string
@@ -558,6 +571,7 @@ export type Database = {
           id_corral_actual: number | null
           peso_kg: number | null
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           caravana: string
@@ -620,6 +634,7 @@ export type Database = {
           nombre: string
           unidad_medida: string
         }
+        ComputedFields: never
         Insert: {
           id_tipo_medicion?: number
           nombre: string
@@ -642,6 +657,7 @@ export type Database = {
           nota: string | null
           peso_kg: number | null
         }
+        ComputedFields: never
         Insert: {
           fecha_traslado?: string
           id?: string
@@ -754,6 +770,7 @@ export type Database = {
           rol: string
           ultimo_acceso: string | null
         }
+        ComputedFields: never
         Insert: {
           auth_id?: string | null
           bloqueado_hasta?: string | null
@@ -795,6 +812,7 @@ export type Database = {
           reconocida_por: string | null
           severidad: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_alertas_activas: {
@@ -809,6 +827,7 @@ export type Database = {
           valor: number | null
           variable: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_alertas_por_hora: {
@@ -817,6 +836,7 @@ export type Database = {
           hora: string | null
           severidad: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_alertas_resumen: {
@@ -829,6 +849,7 @@ export type Database = {
           ultima_alerta: string | null
           variable: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_catalogo_corrales: {
@@ -839,6 +860,7 @@ export type Database = {
           ph_agua: number | null
           temperatura: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_corrales_sin_datos: {
@@ -846,6 +868,7 @@ export type Database = {
           corral: string | null
           ultima_medicion: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_mediciones_detalle: {
@@ -861,6 +884,7 @@ export type Database = {
           valor_maximo: number | null
           valor_minimo: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_mediciones_recientes: {
@@ -873,6 +897,7 @@ export type Database = {
           valor: number | null
           variable: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "parametro_id_corral_fkey"
@@ -923,6 +948,7 @@ export type Database = {
           tipo: string | null
           unidad_medida: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_promedio_minuto: {
@@ -932,6 +958,7 @@ export type Database = {
           promedio: number | null
           variable: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_resumen_dia: {
@@ -942,6 +969,7 @@ export type Database = {
           unidad_medida: string | null
           variable: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_ultima_lectura: {
@@ -954,6 +982,7 @@ export type Database = {
           valor: number | null
           variable: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -962,7 +991,7 @@ export type Database = {
         Args: { p_id_parametro: number; p_valor: number }
         Returns: string
       }
-      generar_mediciones: { Args: never; Returns: number }
+      generar_mediciones: { Args: Record<PropertyKey, never>; Returns: number }
       generar_recomendacion: {
         Args: {
           p_ideal: number
@@ -983,17 +1012,17 @@ export type Database = {
           unidad: string
         }[]
       }
-      rol_actual: { Args: never; Returns: string }
+      rol_actual: { Args: Record<PropertyKey, never>; Returns: string }
       simulador_automatico: { Args: { p_activo: boolean }; Returns: boolean }
-      simulador_estado: { Args: never; Returns: boolean }
-      simular_alerta_roja: { Args: never; Returns: string }
+      simulador_estado: { Args: Record<PropertyKey, never>; Returns: boolean }
+      simular_alerta_roja: { Args: Record<PropertyKey, never>; Returns: string }
       simular_medicion: {
         Args: { p_corral: string; p_valor: number; p_variable: string }
         Returns: string
       }
-      simular_mediciones: { Args: never; Returns: number }
+      simular_mediciones: { Args: Record<PropertyKey, never>; Returns: number }
       simular_ronda: { Args: { p_anomalias?: number }; Returns: string }
-      usuario_actual_id: { Args: never; Returns: string }
+      usuario_actual_id: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       [_ in never]: never
