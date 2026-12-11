@@ -5,12 +5,19 @@ import { AppShell } from "@/components/app/AppShell";
 import { Button } from "@/components/ui/button";
 import { perfilQuery } from "@/lib/monitoreo";
 
+// Sin señal (o con señal inestable) se usa la sesión guardada en el dispositivo en vez de preguntar al servidor.
+async function usuarioActual() {
+  const sesionLocal = async () => (await supabase.auth.getSession()).data.session?.user ?? null;
+  if (typeof navigator !== "undefined" && !navigator.onLine) return sesionLocal();
+  const { data, error } = await supabase.auth.getUser();
+  if (error && (error.status === undefined || error.status === 0 || error.status >= 500)) return sesionLocal();
+  return data.user;
+}
+
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async ({ context }) => {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const user = await usuarioActual();
     if (!user) throw redirect({ to: "/auth" });
     const perfil = await context.queryClient.ensureQueryData(perfilQuery(user.id));
     return { perfil };

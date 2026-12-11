@@ -1,0 +1,5 @@
+Elimina estos archivos de tu carpeta (ya no se usan):
+
+src/integrations/supabase/previewAuthStorage.ts
+src/lib/lovable-error-reporting.ts
+.lovable/   (la carpeta completa)

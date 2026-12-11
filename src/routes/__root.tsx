@@ -15,7 +15,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { CargandoCampo } from "@/components/app/EstadoVacio";
 import { Toaster } from "@/components/ui/sonner";
 import { AparienciaProvider } from "@/components/app/Apariencia";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { ActualizacionApp } from "@/components/app/ActualizacionApp";
+import { EstadoConexion } from "@/components/app/EstadoConexion";
 
 function NotFoundComponent() {
   return (
@@ -42,18 +43,31 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+  const sinConexion = typeof navigator !== "undefined" && !navigator.onLine;
 
+  // Se reintenta solo: al volver la señal y cada 10 s, sin cerrar la app.
+  useEffect(() => {
+    const reintentar = () => {
+      router.invalidate();
+      reset();
+    };
+    window.addEventListener("online", reintentar);
+    const timer = window.setInterval(reintentar, 10_000);
+    return () => {
+      window.removeEventListener("online", reintentar);
+      window.clearInterval(timer);
+    };
+  }, [router, reset]);
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          No se pudo abrir la página
+          {sinConexion ? "Sin conexión" : "No se pudo abrir la página"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Ocurrió un problema. Puedes intentarlo de nuevo o volver al inicio.
+          {sinConexion
+            ? "Se reintentará solo cuando vuelva la señal."
+            : "Ocurrió un problema. Se reintentará solo, o puedes intentarlo de nuevo."}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -91,6 +105,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Monitoreo de temperatura, humedad y pH de los corrales de la ternerera." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#194631" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "Ternereras" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -104,6 +122,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -131,6 +151,13 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
 
+  // Registra el service worker solo en la app publicada (no en desarrollo ni dentro de iframes).
+  useEffect(() => {
+    if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+    if (window.self !== window.top) return;
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }, []);
+
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
@@ -145,6 +172,8 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <AparienciaProvider>
         <Outlet />
+        <ActualizacionApp />
+        <EstadoConexion />
         <Toaster richColors position="top-center" />
       </AparienciaProvider>
     </QueryClientProvider>
