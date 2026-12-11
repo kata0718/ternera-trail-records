@@ -1,0 +1,75 @@
+import { queryOptions } from "@tanstack/react-query";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
+
+// New views are consumed without changing the integration-managed schema file.
+const vistas = supabase as unknown as SupabaseClient;
+export const REFRESCO_MS = 10_000;
+export type Fila = Record<string, unknown>;
+export interface Lectura { hora: string; valor: number; estado: string | null }
+export function texto(f: Fila, ...keys: string[]) {
+  for (const k of keys) if (typeof f[k] === "string") return String(f[k]);
+  return "";
+}
+export function numero(f: Fila, ...keys: string[]) {
+  for (const k of keys) if (f[k] != null && Number.isFinite(Number(f[k]))) return Number(f[k]);
+  return null;
+}
+export function normalizarVariable(v: string) {
+  return v.toLowerCase().includes("ph") ? "ph" : v.toLowerCase();
+}
+export function lecturasDe(filas: Fila[], variable: string): Lectura[] {
+  return filas.filter(f => normalizarVariable(texto(f, "variable", "tipo_medicion")) === normalizarVariable(variable))
+    .flatMap(f => {
+      const valor = numero(f, "promedio", "valor", "valor_promedio");
+      const hora = texto(f, "minuto", "fecha_hora", "hora");
+      return valor === null || !hora ? [] : [{ hora, valor, estado: texto(f, "estado", "estado_medicion") || null }];
+    }).sort((a,b) => a.hora.localeCompare(b.hora));
+}
+export function zonaIdeal(ideal: number, rango: number) { return [ideal - rango, ideal + rango] as const; }
+export function criticasActivas<T extends { severidad: string | null; estado: string | null }>(alertas: T[]) {
+  return alertas.filter(a => a.severidad === "Crítico" && a.estado === "Activa");
+}
+export function nuevasCriticas<T extends { id: string | null; severidad: string | null; estado: string | null }>(alertas: T[], vistas: Set<string>) {
+  return criticasActivas(alertas).filter(a => a.id && !vistas.has(a.id));
+}
+export const evolucionQuery = (corral?: number) => queryOptions({
+  queryKey: ["evolucion", corral ?? "todos"],
+  queryFn: async () => {
+    let q = vistas.from(corral === undefined ? "v_promedio_minuto" : "v_mediciones_recientes").select("*");
+    if (corral !== undefined) q = q.eq("id_corral", corral);
+    const { data, error } = await q.limit(10000);
+    if (error) throw new Error("La vista de evolución no está disponible en el Supabase vinculado.");
+    return (data ?? []) as Fila[];
+  }, refetchInterval: REFRESCO_MS,
+});
+export const alertasHoraQuery = queryOptions({
+  queryKey: ["alertas-hora"], queryFn: async () => {
+    const { data, error } = await vistas.from("v_alertas_por_hora").select("*");
+    if (error) throw new Error("La vista de alertas por hora no está disponible en el Supabase vinculado.");
+    return (data ?? []) as Fila[];
+  }, refetchInterval: REFRESCO_MS,
+});
+export function estadoAutomatico(data: unknown): boolean | null {
+  if (typeof data === "boolean") return data;
+  if (Array.isArray(data)) return estadoAutomatico(data[0]);
+  if (data && typeof data === "object") {
+    const f = data as Fila;
+    for (const key of ["activo", "habilitado", "enabled", "automatico"]) if (typeof f[key] === "boolean") return f[key];
+  }
+  return null;
+}
+export const simuladorEstadoQuery = queryOptions({
+  queryKey: ["simulador-estado"], queryFn: async () => {
+    const { data, error } = await vistas.rpc("simulador_estado");
+    if (error) throw new Error("La función simulador_estado no está disponible en el Supabase vinculado.");
+    const estado = estadoAutomatico(data);
+    if (estado === null) throw new Error("No se pudo interpretar el estado de la simulación automática.");
+    return estado;
+  }, refetchInterval: REFRESCO_MS,
+});
+export async function cambiarSimulacion(activo: boolean) {
+  // The control remains disabled until simulador_estado can confirm availability.
+  const { error } = await vistas.rpc("simulador_automatico", { p_activo: activo });
+  if (error) throw new Error("No se pudo cambiar la simulación automática: " + error.message);
+}

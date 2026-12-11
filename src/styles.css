@@ -1,0 +1,208 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --color-forest: var(--forest);
+  --color-forest-foreground: var(--forest-foreground);
+  --color-forest-muted: var(--forest-muted);
+  --color-forest-active: var(--forest-active);
+  --color-paleta-verde: oklch(0.479 0.078 161.1);
+  --color-paleta-azul: oklch(0.48 0.12 250);
+  --color-paleta-terracota: oklch(0.48 0.12 35);
+  --color-paleta-morado: oklch(0.479 0.11 310);
+  --color-paleta-foreground: oklch(0.99 0 0);
+  --shadow-field: 0 4px 24px var(--field-shadow);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-verde: var(--verde);
+  --color-verde-soft: var(--verde-soft);
+  --color-verde-fg: var(--verde-fg);
+  --color-amarillo: var(--amarillo);
+  --color-amarillo-soft: var(--amarillo-soft);
+  --color-amarillo-fg: var(--amarillo-fg);
+  --color-rojo: var(--rojo);
+  --color-rojo-soft: var(--rojo-soft);
+  --color-rojo-fg: var(--rojo-fg);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+  --brand-hue: 161.1;
+  --brand-chroma: 0.078;
+  --heading: var(--forest);
+  --forest: #1E4D38;
+  --forest-foreground: oklch(0.98 0.008 120);
+  --forest-muted: oklch(0.8 0.03 145);
+  --forest-active: oklch(0.44 0.065 160);
+  --field-shadow: oklch(0.3 0.025 150 / 0.055);
+  /* Fondo #F6F7F4, verde principal #2F6B4F */
+  --background: oklch(0.975 0.004 121.6);
+  --foreground: oklch(0.25 0.02 160);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.02 160);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.02 160);
+  --primary: oklch(0.479 var(--brand-chroma) var(--brand-hue));
+  --primary-foreground: oklch(0.99 0.003 120);
+  --primary-soft: oklch(0.94 0.03 var(--brand-hue));
+  --secondary: oklch(0.95 0.008 140);
+  --secondary-foreground: oklch(0.3 0.03 160);
+  --muted: oklch(0.955 0.006 130);
+  --muted-foreground: oklch(0.52 0.015 160);
+  --accent: oklch(0.94 0.03 var(--brand-hue));
+  --accent-foreground: oklch(0.35 var(--brand-chroma) var(--brand-hue));
+  --destructive: oklch(0.55 0.19 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --verde: oklch(0.6 0.13 150);
+  --verde-soft: oklch(0.95 0.045 150);
+  --verde-fg: oklch(0.38 0.09 152);
+  --amarillo: oklch(0.8 0.15 85);
+  --amarillo-soft: oklch(0.96 0.07 95);
+  --amarillo-fg: oklch(0.45 0.1 70);
+  --rojo: oklch(0.58 0.2 27);
+  --rojo-soft: oklch(0.95 0.035 25);
+  --rojo-fg: oklch(0.47 0.17 27);
+
+  --border: oklch(0.91 0.006 130);
+  --input: oklch(0.89 0.008 130);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: oklch(0.6 0.13 150);
+  --chart-3: oklch(0.8 0.15 85);
+  --chart-4: oklch(0.58 0.2 27);
+  --chart-5: oklch(0.52 0.015 160);
+  --sidebar: var(--forest);
+  --sidebar-foreground: var(--forest-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--forest-active);
+  --sidebar-accent-foreground: var(--forest-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  color-scheme: light;
+}
+
+:root[data-color="azul"] { --brand-hue: 250; --brand-chroma: 0.12; }
+:root[data-color="terracota"] { --brand-hue: 35; --brand-chroma: 0.12; }
+:root[data-color="morado"] { --brand-hue: 310; --brand-chroma: 0.11; }
+:root[data-color="azul"], :root[data-color="terracota"], :root[data-color="morado"] {
+  --forest: oklch(0.31 var(--brand-chroma) var(--brand-hue));
+  --forest-active: oklch(0.43 var(--brand-chroma) var(--brand-hue));
+  --forest-muted: oklch(0.82 0.025 var(--brand-hue));
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: oklch(0.18 0.008 150);
+  --foreground: oklch(0.93 0.006 140);
+  --card: oklch(0.23 0.008 150);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.26 0.008 150);
+  --popover-foreground: var(--foreground);
+  --heading: oklch(0.88 0.035 var(--brand-hue));
+  --primary: oklch(0.76 var(--brand-chroma) var(--brand-hue));
+  --primary-foreground: oklch(0.19 0.012 var(--brand-hue));
+  --primary-soft: oklch(0.29 0.025 var(--brand-hue));
+  --secondary: oklch(0.29 0.008 150);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.28 0.008 150);
+  --muted-foreground: oklch(0.73 0.01 150);
+  --accent: oklch(0.32 0.025 var(--brand-hue));
+  --accent-foreground: var(--primary);
+  --border: oklch(0.36 0.009 150);
+  --input: oklch(0.4 0.009 150);
+  --verde: oklch(0.72 0.13 150);
+  --verde-soft: oklch(0.29 0.05 150);
+  --verde-fg: oklch(0.83 0.09 152);
+  --amarillo: oklch(0.81 0.14 85);
+  --amarillo-soft: oklch(0.3 0.04 80);
+  --amarillo-fg: oklch(0.89 0.095 85);
+  --rojo: oklch(0.64 0.2 27);
+  --rojo-soft: oklch(0.28 0.045 25);
+  --rojo-fg: oklch(0.85 0.085 27);
+  --destructive: oklch(0.64 0.2 27);
+  --chart-2: var(--verde);
+  --chart-3: var(--amarillo);
+  --chart-4: var(--rojo);
+  --chart-5: var(--muted-foreground);
+  --field-shadow: oklch(0.08 0.005 150 / 0.22);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ternero-mark {
+  mask: url("/ternero-mark.png") center / contain no-repeat;
+  -webkit-mask: url("/ternero-mark.png") center / contain no-repeat;
+}
+
+@layer base {
+  h1, h2 { font-family: var(--font-display); color: var(--heading); font-weight: 550; letter-spacing: 0; }
+  button, a, input { letter-spacing: 0; }
+  main > div { animation: field-appear 350ms ease-out; }
+  main article { box-shadow: var(--shadow-field); }
+  .tabular { transition: color 250ms ease; }
+}
+@keyframes field-appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
