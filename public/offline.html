@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sin conexión</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#f6f5f1;color:#1b1f1a;text-align:center;padding:24px}main{max-width:360px}h1{font-size:20px}p{color:#4a4f46}button{margin-top:16px;padding:10px 18px;border:0;border-radius:8px;background:#1e5438;color:#fff;font-size:15px}</style></head>
+<body><main><h1>Sin conexión</h1><p>No se pueden cargar las lecturas en vivo. Revisa el WiFi o los datos del celular e inténtalo de nuevo.</p><button onclick="location.reload()">Reintentar</button></main><script>window.addEventListener("online",function(){location.reload()});setInterval(function(){if(navigator.onLine)location.reload()},10000)</script></body></html>
