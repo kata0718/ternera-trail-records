@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Apariencia } from "@/components/app/Apariencia";
+import { BotonInstalar } from "@/components/app/BotonInstalar";
 import { LogoTernero } from "@/components/app/LogoTernero";
 
 export const Route = createFileRoute("/auth")({
@@ -142,6 +143,9 @@ function Auth() {
             {registro ? "Ya tengo cuenta. Iniciar sesión" : "¿No tienes cuenta? Crear cuenta con tu correo"}
           </button>
         </form>
+        <div className="mt-4 flex justify-center">
+          <BotonInstalar />
+        </div>
       </div>
     </div>
   );
