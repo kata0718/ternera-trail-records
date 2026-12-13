@@ -43,7 +43,7 @@ function SinAcceso() {
       <div className="max-w-sm rounded-lg border bg-card p-6 text-center">
         <h1 className="text-lg font-bold">Tu cuenta no tiene acceso</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Tu correo no está asociado a un usuario activo del sistema. Pide al Administrador que revise tu cuenta.
+          Tu cuenta está pendiente de aprobación o no está activa. Pide al Administrador que la revise desde la pantalla Usuarios.
         </p>
         <Button
           className="mt-4"
